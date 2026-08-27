@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Final Theoretical Assessment</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Montserrat:wght@400;600;700;800&display=swap');
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:'Cairo',sans-serif;
+    color:#eef6ff;
+    background:
+        radial-gradient(circle at 10% 10%,rgba(0,190,255,.18),transparent 25%),
+        radial-gradient(circle at 90% 20%,rgba(116,75,255,.18),transparent 28%),
+        linear-gradient(135deg,#050b16,#071525 50%,#030811);
+    min-height:100vh;
+    overflow-x:hidden;
+}
+
+/* animated background */
+
+body::before{
+    content:"";
+    position:fixed;
+    width:500px;
+    height:500px;
+    border-radius:50%;
+    background:rgba(0,180,255,.07);
+    filter:blur(80px);
+    top:-200px;
+    left:-150px;
+    animation:float 8s infinite alternate;
+    pointer-events:none;
+}
+
+body::after{
+    content:"";
+    position:fixed;
+    width:500px;
+    height:500px;
+    border-radius:50%;
+    background:rgba(120,70,255,.07);
+    filter:blur(80px);
+    bottom:-250px;
+    right:-150px;
+    animation:float2 10s infinite alternate;
+    pointer-events:none;
+}
+
+@keyframes float{
+    from{transform:translate(0,0)}
+    to{transform:translate(100px,80px)}
+}
+
+@keyframes float2{
+    from{transform:translate(0,0)}
+    to{transform:translate(-100px,-80px)}
+}
+
+.container{
+    width:min(1100px,92%);
+    margin:auto;
+}
+
+/* HERO */
+
+.hero{
+    min-height:90vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    position:relative;
+}
+
+.hero-content{
+    position:relative;
+    z-index:2;
+}
+
+.logo{
+    width:90px;
+    height:90px;
+    margin:0 auto 25px;
+    border:1px solid rgba(90,210,255,.4);
+    border-radius:28px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:42px;
+    background:rgba(255,255,255,.04);
+    box-shadow:
+        0 0 40px rgba(0,180,255,.15),
+        inset 0 0 30px rgba(255,255,255,.03);
+}
+
+.small-title{
+    color:#58d7ff;
+    letter-spacing:5px;
+    font-family:'Montserrat',sans-serif;
+    font-size:12px;
+    font-weight:700;
+    margin-bottom:18px;
+}
+
+.hero h1{
+    font-family:'Montserrat',sans-serif;
+    font-size:clamp(34px,7vw,75px);
+    line-height:1.05;
+    font-weight:800;
+    background:linear-gradient(90deg,#fff,#68dcff,#b8a4ff,#fff);
+    background-size:300%;
+    -webkit-background-clip:text;
+    color:transparent;
+    animation:gradient 6s infinite linear;
+}
+
+@keyframes gradient{
+    0%{background-position:0%}
+    100%{background-position:300%}
+}
+
+.hero h2{
+    margin-top:20px;
+    color:#aabbd0;
+    font-size:20px;
+    font-weight:500;
+}
+
+.hero h2 span{
+    color:#62dbff;
+}
+
+.by{
+    margin-top:35px;
+    display:inline-block;
+    padding:12px 24px;
+    border:1px solid rgba(98,219,255,.25);
+    border-radius:100px;
+    background:rgba(255,255,255,.04);
+    color:#c8d7e8;
+    font-size:13px;
+    letter-spacing:2px;
+}
+
+.scroll{
+    position:absolute;
+    bottom:35px;
+    left:50%;
+    transform:translateX(-50%);
+    color:#60758c;
+    font-size:12px;
+    letter-spacing:2px;
+}
+
+/* NAV */
+
+.nav{
+    position:sticky;
+    top:12px;
+    z-index:50;
+    margin-bottom:60px;
+}
+
+.nav-inner{
+    padding:12px;
+    border:1px solid rgba(255,255,255,.08);
+    background:rgba(7,18,33,.72);
+    backdrop-filter:blur(18px);
+    border-radius:20px;
+    display:flex;
+    gap:8px;
+    overflow:auto;
+}
+
+.nav a{
+    flex:1;
+    min-width:120px;
+    text-align:center;
+    text-decoration:none;
+    color:#8da2b8;
+    padding:10px;
+    border-radius:13px;
+    font-size:12px;
+    transition:.3s;
+}
+
+.nav a:hover{
+    color:#fff;
+    background:rgba(74,208,255,.1);
+}
+
+/* SECTION */
+
+.section-title{
+    text-align:center;
+    margin-bottom:35px;
+}
+
+.section-title .number{
+    color:#53d8ff;
+    font-family:'Montserrat';
+    font-size:12px;
+    letter-spacing:4px;
+}
+
+.section-title h2{
+    font-size:30px;
+    margin-top:8px;
+}
+
+/* QUESTION */
+
+.questions{
+    display:grid;
+    gap:18px;
+}
+
+.question{
+    position:relative;
+    overflow:hidden;
+    padding:28px;
+    border:1px solid rgba(255,255,255,.07);
+    border-radius:24px;
+    background:
+        linear-gradient(145deg,rgba(255,255,255,.055),rgba(255,255,255,.018));
+    backdrop-filter:blur(15px);
+    transition:.35s;
+}
+
+.question:hover{
+    transform:translateY(-5px);
+    border-color:rgba(76,210,255,.25);
+    box-shadow:0 20px 50px rgba(0,0,0,.25);
+}
+
+.question::before{
+    content:"";
+    position:absolute;
+    width:180px;
+    height:180px;
+    background:rgba(45,198,255,.06);
+    border-radius:50%;
+    filter:blur(20px);
+    top:-100px;
+    right:-70px;
+}
+
+.q-top{
+    display:flex;
+    align-items:center;
+    gap:15px;
+    margin-bottom:18px;
+}
+
+.q-num{
+    width:46px;
+    height:46px;
+    border-radius:15px;
+    background:linear-gradient(135deg,#123e55,#0b2638);
+    border:1px solid rgba(87,217,255,.2);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:#59d9ff;
+    font-family:'Montserrat';
+    font-weight:800;
+    font-size:14px;
+}
+
+.q-label{
+    font-family:'Montserrat';
+    font-size:10px;
+    letter-spacing:3px;
+    color:#617b94;
+}
+
+.question h3{
+    font-family:'Montserrat';
+    font-size:17px;
+    line-height:1.7;
+    color:#edf5ff;
+    font-weight:600;
+}
+
+.answer{
+    margin-top:22px;
+    padding:17px 18px;
+    border-radius:17px;
+    background:rgba(50,210,150,.055);
+    border:1px solid rgba(71,220,163,.13);
+}
+
+.answer-title{
+    color:#55e1a6;
+    font-family:'Montserrat';
+    font-size:10px;
+    font-weight:800;
+    letter-spacing:2px;
+    margin-bottom:7px;
+}
+
+.answer p{
+    color:#c8ded8;
+    line-height:1.7;
+    font-size:14px;
+}
+
+/* DIVIDER */
+
+.divider{
+    height:1px;
+    background:linear-gradient(
+        90deg,
+        transparent,
+        rgba(80,210,255,.25),
+        transparent
+    );
+    margin:80px 0;
+}
+
+/* FOOTER */
+
+.footer{
+    margin-top:100px;
+    padding:70px 20px;
+    text-align:center;
+    border-top:1px solid rgba(255,255,255,.06);
+}
+
+.footer .big{
+    font-family:'Montserrat';
+    font-size:25px;
+    font-weight:800;
+}
+
+.footer .name{
+    margin-top:12px;
+    color:#58d9ff;
+    letter-spacing:3px;
+    font-size:13px;
+}
+
+.footer p{
+    margin-top:25px;
+    color:#53677d;
+    font-size:12px;
+}
+
+/* TOP BUTTON */
+
+.top{
+    position:fixed;
+    right:20px;
+    bottom:20px;
+    width:48px;
+    height:48px;
+    border-radius:15px;
+    background:rgba(9,25,42,.85);
+    border:1px solid rgba(90,210,255,.2);
+    color:#5edaff;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-decoration:none;
+    z-index:100;
+    backdrop-filter:blur(10px);
+}
+
+/* MOBILE */
+
+@media(max-width:600px){
+
+    .hero{
+        min-height:80vh;
+    }
+
+    .hero h1{
+        font-size:35px;
+    }
+
+    .hero h2{
+        font-size:16px;
+    }
+
+    .logo{
+        width:75px;
+        height:75px;
+        font-size:34px;
+    }
+
+    .question{
+        padding:20px;
+        border-radius:20px;
+    }
+
+    .question h3{
+        font-size:14px;
+    }
+
+    .answer p{
+        font-size:13px;
+    }
+
+    .section-title h2{
+        font-size:24px;
+    }
+}
+</style>
+</head>
+
+<body id="top">
+
+<div class="container">
+
+<!-- HERO -->
+
+<section class="hero">
+
+<div class="hero-content">
+
+<div class="logo">🩺</div>
+
+<div class="small-title">
+NURSING • CLASS OF 2026
+</div>
+
+<h1>
+FINAL<br>
+THEORETICAL<br>
+ASSESSMENT
+</h1>
+
+<h2>
+الفرقة الأولى <span>•</span> دفعة 2026
+</h2>
+
+<div class="by">
+BY MOHAMED SAYED
+</div>
+
+</div>
+
+<div class="scroll">
+SCROLL TO EXPLORE ↓
+</div>
+
+</section>
+
+
+<!-- NAV -->
+
+<div class="nav">
+
+<div class="nav-inner">
+
+<a href="#respiratory">RESPIRATORY</a>
+<a href="#assessment">ASSESSMENT</a>
+<a href="#skin">SKIN & NAILS</a>
+<a href="#vision">VISION & EAR</a>
+
+</div>
+
+</div>
+
+
+<!-- RESPIRATORY -->
+
+<section id="respiratory">
+
+<div class="section-title">
+<div class="number">01 — SECTION</div>
+<h2>Respiratory Assessment</h2>
+</div>
+
+<div class="questions">
+
+<div class="question">
+<div class="q-top">
+<div class="q-num">01</div>
+<div class="q-label">QUESTION</div>
+</div>
+<h3>Broncho-vesicular breath sounds is ...................</h3>
+<div class="answer">
+<div class="answer-title">✓ CORRECT ANSWER</div>
+<p>A. Intermediate in pitch, with inspiratory and expiratory sounds about equal in length.</p>
+</div>
+</div>
+
+<div class="question">
+<div class="q-top">
+<div class="q-num">02</div>
+<div class="q-label">QUESTION</div>
+</div>
+<h3>Vesicular (soft, breezy) breath sounds is ...................</h3>
+<div class="answer">
+<div class="answer-title">✓ CORRECT ANSWER</div>
+<p>B. Low in pitch, are heard over lung periphery. The inspiratory phase should be longer than the expiratory phase.</p>
+</div>
+</div>
+
+<div class="question">
+<div class="q-top">
+<div class="q-num">14</div>
+<div class="q-label">QUESTION</div>
+</div>
+<h3>Which respiratory rate is considered within normal range for adults?</h3>
+<div class="answer">
+<div class="answer-title">✓ CORRECT ANSWER</div>
+<p>C. 16 breaths/min.</p>
+</div>
+</div>
+
+<div class="question">
+<div class="q-top">
+<div class="q-num">19</div>
+<div class="q-label">QUESTION</div>
+</div>
+<h3>Place your thumbs along each costal margin... these steps done at:</h3>
+<div class="answer">
+<div class="answer-title">✓ CORRECT ANSWER</div>
+<p>D. Palpation of Chest Excursion.</p>
+</div>
+</div>
+
+<div class="question">
+<div class="q-top">
+<div class="q-num">20</div>
+<div class="q-label">QUESTION</div>
+</div>
+<h3>Normal diaphragmatic excursion is ........................</h3>
+<div class="answer">
+<div class="answer-title">✓ CORRECT ANSWER</div>
+<p>B. 3 to 6 cm.</p>
+</div>
+</div>
+
+<div class="question">
+<div class="q-top">
+<div class="q-num">30</div>
+<div class="q-label">QUESTION</div>
+</div>
+<h3>Normal diaphragmatic excursion is:</h3>
+<div class="answer">
+<div class="answer-title">✓ CORRECT ANSWER</div>
+<p>B. 3 to 6 cm.</p>
+</div>
+</div>
+
+</div>
+</section>
+
+
+<div class="divider"></div>
+
+
+<!-- GENERAL ASSESSMENT -->
+
+<section id="assessment">
+
+<div class="section-title">
+<div class="number">02 — SECTION</div>
+<h2>General Assessment</h2>
+</div>
+
+<div class="questions">
+
+<div class="question">
+<div class="q-top"><div class="q-num">03</div><div class="q-label">QUESTION</div></div>
+<h3>Which mental status finding is considered normal?</h3>
+<div class="answer"><div class="answer-title">✓ CORRECT ANSWER</div><p>B. Alert and oriented to person, place, time, and situation.</p></div>
+</div>
+
+<div class="question">
+<div class="q-top"><div class="q-num">04</div><div class="q-label">QUESTION</div></div>
+<h3>A person with logical, goal-directed, and coherent thought process is described as having:</h3>
+<div class="answer"><div class="answer-title">✓ CORRECT ANSWER</div><p>A. Normal thought process.</p></div>
+</div>
+
+<div class="question">
+<div class="q-top"><div class="q-num">05</div><div class="q-label">QUESTION</div></div>
+<h3>Which pulse rate is considered normal in adults?</h3>
+<div class="answer"><div class="answer-title">✓ CORRECT ANSWER</div><p>C. 72 bpm.</p></div>
+</div>
+
+<div class="question">
+<div class="q-top"><div class="q-num">06</div><div class="q-label">QUESTION</div></div>
+<h3>Deviated tongue from center may indicate damage ...................</h3>
+<div class="answer"><div class="answer-title">✓ CORRECT ANSWER</div><p>C. Hypoglossal [12th cranial nerve].</p></div>
+</div>
+
+<div class="question">
+<div class="q-top"><div class="q-num">07</div><div class="q-label">QUESTION</div></div>
+<h3>Immobility of the uvula may indicate damage ...................</h3>
+<div class="answer"><div class="answer-title">✓ CORRECT ANSWER</div><p>D. Inflammation.</p></div>
+</div>
+
+<div class="question">
+<div class="q-top"><div class="q-num">08</div><div class="q-label">QUESTION</div></div>
+<h3>Smooth red tongue may indicate ...................</h3>
+<div class="answer"><div class="answer-title">✓ CORRECT ANSWER</div><p>A. Iron, Vitamin B12 Deficiency.</p></div>
+</div>
+
+<div class="question">
+<div class="q-top"><div class="q-num">12</div><div class="q-label">QUESTION</div></div>
+<h3>Which of the following is a normal finding in a general survey of physical appearance?</h3>
+<div class="answer"><div class="answer-title">✓ CORRECT ANSWER</div><p>C. Appears stated age, clean, well-groomed.</p></div>
+</div>
+
+<div class="question">
+<div class="q-top"><div class="q-num">13</div><div class="q-label">QUESTION</div></div>
+<h3>A gait that is rhythmic and coordinated with arms swinging is considered:</h3>
+<div class="answer"><div class="answer-title">✓ CORRECT ANSWER</div><p>C. Normal.</p></div>
+</div>
+
+<div class="question">
+<div class="q-top"><div class="q-num">15</div><div class="q-label">QUESTION</div></div>
+<h3>Which of the following is an abnormal finding in speech during assessment?</h3>
+<div class="answer"><div class="answer-title">✓ CORRECT ANSWER</div><p>B. Slurred and rapid speech.</p></div>
+</div>
+
+<div class="question">
+<div class="q-top"><div class="q-num">28</div><div class="q-label">QUESTION</div></div>
+<h3>Which assessment tool is used to evaluate a patient's level of consciousness?</h3>
+<div class="answer"><div class="answer-title">✓ CORRECT ANSWER</div><p>B. Glasgow Coma Scale.</p></div>
+</div>
+
+<div class="question">
+<div class="q-top"><div class="q-num">29</div><div class="q-label">QUESTION</div></div>
+<h3>The process of listening to sounds produced within the body:</h3>
+<div class="answer"><div class="answer-title">✓ CORRECT ANSWER</div><p>A. Auscultation.</p></div>
+</div>
+
+</div>
+</section>
+
+
+<div class="divider"></div>
+
+
+<!-- SKIN -->
+
+<section id="skin">
+
+<div class="section-title">
+<div class="number">03 — SECTION</div>
+<h2>Skin & Nails</h2>
+</div>
+
+<div class="questions">
+
+<div class="question">
+<div class="q-top"><div class="q-num">09</div><div class="q-label">QUESTION</div></div>
+<h3>How many square feet of skin does a normal adult have?</h3>
+<div class="answer"><div class="answer-title">✓ CORRECT ANSWER</div><p>C. Over 20 square feet.</p></div>
+</div>
+
+<div class="question">
+<div class="q-top"><div class="q-num">10</div><div class="q-label">QUESTION</div></div>
+<h3>Changes in skin pigmentation may indicate which disease?</h3>
+<div class="answer"><div class="answer-title">✓ CORRECT ANSWER</div><p>B. Addison's disease.</p></div>
+</div>
+
+<div class="question">
+<div class="q-top"><div class="q-num">11</div><div class="q-label">QUESTION</div></div>
+<h3>What space should normally appear when placing index finger nails together?</h3>
+<div class="answer"><div class="answer-title">✓ CORRECT ANSWER</div><p>B. Diamond-shaped.</p></div>
+</div>
+
+<div class="question">
+<div class="q-top"><div class="q-num">16</div><div class="q-label">QUESTION</div></div>
+<h3>Changes in skin pigmentation may indicate which disease?</h3>
+<div class="answer"><div class="answer-title">✓ CORRECT ANSWER</div><p>B. Addison's disease.</p></div>
+</div>
+
+<div class="question">
+<div class="q-top"><div class="q-num">17</div><div class="q-label">QUESTION</div></div>
+<h3>Tinea versicolor is what type of infection?</h3>
+<div class="answer"><div class="answer-title">✓ CORRECT ANSWER</div><p>C. Fungal.</p></div>
+</div>
+
+<div class="question">
+<div class="q-top"><div class="q-num">18</div><div class="q-label">QUESTION</div></div>
+<h3>Which condition causes the lower half of the nail bed to turn white?</h3>
+<div class="answer"><div class="answer-title">✓ CORRECT ANSWER</div><p>B. Chronic renal (kidney) problems.</p></div>
+</div>
+
+</div>
+</section>
+
+
+<div class="divider"></div>
+
+
+<!-- VISION / EAR / PALPATION -->
+
+<section id="vision">
+
+<div class="section-title">
+<div class="number">04 — SECTION</div>
+<h2>Vision • Ear • Physical Examination</h2>
+</div>
+
+<div class="questions">
+
+<div class="question">
+<div class="q-top"><div class="q-num">21</div><div class="q-label">QUESTION</div></div>
+<h3>What is considered a normal body temperature range in Celsius?</h3>
+<div class="answer"><div class="answer-title">✓ CORRECT ANSWER</div><p>C. 36.5–37.5°C.</p></div>
+</div>
+
+<div class="question">
+<div class="q-top"><div class="q-num">22</div><div class="q-label">QUESTION</div></div>
+<h3>Snellen chart is used by asking the patient to:</h3>
+<div class="answer"><div class="answer-title">✓ CORRECT ANSWER</div><p>A. Stand or sit 20 feet from a character chart.</p></div>
+</div>
+
+<div class="question">
+<div class="q-top"><div class="q-num">23</div><div class="q-label">QUESTION</div></div>
+<h3>To assess near vision, the nurse should:</h3>
+<div class="answer"><div class="answer-title">✓ CORRECT ANSWER</div><p>A. Provide adequate lighting and ask the client to read at 14 inches.</p></div>
+</div>
+
+<div class="question">
+<div class="q-top"><div class="q-num">24</div><div class="q-label">QUESTION</div></div>
+<h3>The normal tympanic membrane assessment showed:</h3>
+<div class="answer"><div class="answer-title">✓ CORRECT ANSWER</div><p>A. Pearly gray, semitransparent membrane.</p></div>
+</div>
+
+<div class="question">
+<div class="q-top"><div class="q-num">25</div><div class="q-label">QUESTION</div></div>
+<h3>...................................... best transmits low-pitched sounds</h3>
+<div class="answer"><div class="answer-title">✓ CORRECT ANSWER</div><p>B. The bell.</p></div>
+</div>
+
+<div class="question">
+<div class="q-top"><div class="q-num">26</div><div class="q-label">QUESTION</div></div>
+<h3>All of the following guidelines for palpation except:</h3>
+<div class="answer"><div class="answer-title">✓ CORRECT ANSWER</div><p>C. Palpate painful areas first.</p></div>
+</div>
+
+<div class="question">
+<div class="q-top"><div class="q-num">27</div><div class="q-label">QUESTION</div></div>
+<h3>Inspect the bulbar conjunctiva for normal color:</h3>
+<div class="answer"><div class="answer-title">✓ CORRECT ANSWER</div><p>A. Sclera appears white.</p></div>
+</div>
+
+</div>
+</section>
+
+
+<!-- FOOTER -->
+
+<footer class="footer">
+
+<div class="big">
+FINAL THEORETICAL ASSESSMENT
+</div>
+
+<div class="name">
+BY MOHAMED SAYED
+</div>
+
+<p>
+NURSING • FIRST YEAR • CLASS OF 2026
+</p>
+
+</footer>
+
+</div>
+
+<a href="#top" class="top">↑</a>
+
+</body>
+</html>
